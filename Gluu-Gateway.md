@@ -2,7 +2,7 @@ This page shows how you can run Gluu Gateway Server using `docker-compose`
 
 For the server to run smoothly, there are some preparations that need to be done. That includes preparing the TLS certificates. 
 
-To create a self-signed certificate, you can follow this tutorial [here](https://stackoverflow.com/questions/10175812/how-to-create-a-self-signed-certificate-with-openssl). Place the files in the same directory with `docker-compose.yaml`. The directory should look like the one shown below 
+To create a self-signed certificate, `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365`. Place the files in the same directory with `docker-compose.yaml`. The directory should look like the one shown below 
 ```
  ├── README.md
  ├── certificate.pem
