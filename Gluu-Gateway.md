@@ -125,6 +125,10 @@ services:
       CLIENT_ID: kjb9kabgsa64r46gu
       CLIENT_SECRET: 7byug56dhkafds
       OXD_SERVER_VERSION: 4.0 
+      GG_HOST=demoexample.gluu.org
+      GG_UI_REDIRECT_URL_HOST=demoexample.gluu.org 
+      EXPLICIT_HOST=127.0.0.1
+      GG_VERSION=4.1
     networks:
       - kong-net
     restart: on-failure
@@ -165,6 +169,10 @@ services:
       CLIENT_ID: kjb9kabgsa64r46gu
       CLIENT_SECRET: 7byug56dhkafds
       OXD_SERVER_VERSION: 4.0 
+      GG_HOST=demoexample.gluu.org
+      GG_UI_REDIRECT_URL_HOST=demoexample.gluu.org 
+      EXPLICIT_HOST=127.0.0.1
+      GG_VERSION=4.1
     depends_on:
       - kong-database
       - ui-prepare
