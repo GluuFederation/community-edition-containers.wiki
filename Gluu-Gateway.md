@@ -26,7 +26,7 @@ services:
   # Postgres: The database used by Kong
   #######################################
   kong-database:
-    image: postgres:9.6
+    image: postgres:10.6
     restart: always
     networks:
       - kong-net
@@ -125,10 +125,10 @@ services:
       CLIENT_ID: kjb9kabgsa64r46gu
       CLIENT_SECRET: 7byug56dhkafds
       OXD_SERVER_VERSION: 4.0 
-      GG_HOST=demoexample.gluu.org
-      GG_UI_REDIRECT_URL_HOST=demoexample.gluu.org 
-      EXPLICIT_HOST=127.0.0.1
-      GG_VERSION=4.1
+      GG_HOST: demoexample.gluu.org
+      GG_UI_REDIRECT_URL_HOST: demoexample.gluu.org 
+      EXPLICIT_HOST: 127.0.0.1
+      GG_VERSION: 4.1
     networks:
       - kong-net
     restart: on-failure
@@ -169,10 +169,10 @@ services:
       CLIENT_ID: kjb9kabgsa64r46gu
       CLIENT_SECRET: 7byug56dhkafds
       OXD_SERVER_VERSION: 4.0 
-      GG_HOST=demoexample.gluu.org
-      GG_UI_REDIRECT_URL_HOST=demoexample.gluu.org 
-      EXPLICIT_HOST=127.0.0.1
-      GG_VERSION=4.1
+      GG_HOST: demoexample.gluu.org
+      GG_UI_REDIRECT_URL_HOST: demoexample.gluu.org 
+      EXPLICIT_HOST: 127.0.0.1
+      GG_VERSION: 4.1
     depends_on:
       - kong-database
       - ui-prepare
@@ -188,26 +188,31 @@ One way to mitigate this is to create a `.env` file with these details as shown 
 `.env`
 
 ```
-  DB_ADAPTER=postgres
-  DB_HOST=kong-database
-  DB_USER=kong
-  DB_PASSWORD=kong  
-  DB_SSL=false
-  DB_ADAPTER=postgres
-  DB_PORT=5432
-  POSTGRES_VERSION=9.6
-  SSL_KEY_PATH=/etc/certs/key.pem
-  SSL_CERT_PATH=/etc/certs/certificate.pem
-  CLIENT_SECRET=km1GUr4RkcQD7DewhJPNXrCuZwcKmqjb
-  DB_DATABASE=kong
-  NODE_ENV=production
-  PORT=1337
-  OXD_SERVER_URL= 
-  OP_SERVER_URL=
-  OXD_ID=
-  CLIENT_ID= 
-  CLIENT_SECRET= 
-  OXD_SERVER_VERSION=
+DB_ADAPTER=postgres
+DB_HOST=kong-database
+DB_USER=kong
+DB_PASSWORD=kong
+DB_SSL=false
+DB_ADAPTER=postgres
+DB_PORT=5432
+POSTGRES_VERSION=10.6
+SSL_KEY_PATH=/etc/certs/key.pem
+SSL_CERT_PATH=/etc/certs/certificate.pem
+CLIENT_SECRET=km1GUr4RkcQD7DewhJPNXrCuZwcKmqjb
+DB_DATABASE=kong
+NODE_ENV=production
+PORT=1337
+OXD_SERVER_URL=https://docker.for.mac.localhost:8443
+OP_SERVER_URL=https://demoexample.gluu.org
+OXD_ID=c936dca1-95c6-4c74-8a45-54b8145fef15
+CLIENT_ID=e025fbcd-05f5-4e61-98cd-241b7aa53e98
+CLIENT_SECRET=25235607-7169-428e-a401-831e8c972435
+OXD_SERVER_VERSION=4.1
+GG_HOST=https://demoexample.gluu.org
+GG_UI_REDIRECT_URL_HOST=https://localhost:1337
+EXPLICIT_HOST=0.0.0.0
+GG_VERSION=4.1
+
 ```
 
 Once this has been created, you can go ahead and change the `environment` definition block in `docker-compose.yaml` for the 2 services - `ui-prepare` and `gg-ui`. It can be changed to the following.
