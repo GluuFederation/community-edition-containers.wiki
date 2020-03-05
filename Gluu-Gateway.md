@@ -109,7 +109,7 @@ services:
       DB_HOST: kong-database
       DB_USER: kong
       DB_PASSWORD: kong  
-      DB_SSL: false
+      DB_SSL: "false"
       DB_ADAPTER: postgres
       DB_PORT: 5432
       POSTGRES_VERSION: 9.6
@@ -153,7 +153,7 @@ services:
       DB_HOST: kong-database
       DB_USER: kong
       DB_PASSWORD: kong  
-      DB_SSL: false
+      DB_SSL: "false"
       DB_ADAPTER: postgres
       DB_PORT: 5432
       POSTGRES_VERSION: 9.6
