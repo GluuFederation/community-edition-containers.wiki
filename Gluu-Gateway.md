@@ -180,6 +180,7 @@ services:
       - "1337:1337"
 
 ```
+Follow these docs [here](https://gluu.org/docs/gg/4.1/tutorials/oidc-uma-tutorial/) to connect Gluu Gateway with OXD server and Gluu server.
 
 One thing to take note of is that in the `environment` block of docker-compose there are sensitive data that can be exposed if a user decides to store this in a public repository. i.e `CLIENT_ID`, `CLIENT_SECRET` etc.  
 
