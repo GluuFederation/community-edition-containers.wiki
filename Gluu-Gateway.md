@@ -13,6 +13,37 @@ To create a self-signed certificate, `openssl req -newkey rsa:2048 -new -nodes -
 
 ```
 
+`create-multiple-dbs.sh`
+
+```
+#!/bin/bash
+
+set -e
+set -u
+
+# helper function
+function create_user_database() {
+    local database=$(echo $1 | tr ',' ' ' | awk  '{print $1}')
+	local owner=$(echo $1 | tr ',' ' ' | awk  '{print $2}')
+    local password=$(echo $1 | tr ',' ' ' | awk '{print$3}' )
+    echo " Creating database '$database' "
+
+    psql -v ON_ERROR_STOP=1 -U postgres <<-EOSQL
+        CREATE USER $owner WITH PASSWORD '$password';
+        CREATE DATABASE $database;
+        GRANT ALL PRIVILEGES ON DATABASE $database TO $owner;
+EOSQL
+}
+
+if [ -n "$POSTGRES_MULTIPLE_DATABASES" ]; then
+    echo "Creating multiple databases: $POSTGRES_MULTIPLE_DATABASES "
+    for db in $(echo $POSTGRES_MULTIPLE_DATABASES | tr ':' ' '); do
+        create_user_database $db 
+    done
+    echo "Multiple databases created"
+fi 
+```
+
 Provided below is the `docker-compose.yaml` the file used to orchestrate Gluu Gateway Server.
 
 ```
