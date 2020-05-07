@@ -47,7 +47,7 @@ fi
 Provided below is the `docker-compose.yaml` the file used to orchestrate Gluu Gateway Server.
 
 ```
-version: "3"
+version: "3.7"
 
 networks:
  kong-net:
@@ -80,14 +80,16 @@ services:
   #######################################
   kong-migration:
     image: gluufederation/gluu-gateway:4.1.0_dev
-    command: "kong migrations bootstrap"
+    entrypoint: sh -c "sleep 5 && kong migrations bootstrap -v"
     networks:
       - kong-net
     restart: on-failure
     environment:
-      KONG_PG_HOST: ${DB_HOST}
-      KONG_PG_USER: ${GG_DB_USERNAME}
-      KONG_PG_PASSWORD: ${GG_DB_PASSWORD}
+        KONG_DATABASE: ${DB_ADAPTER}
+        KONG_PG_HOST: ${DB_HOST}
+        KONG_PG_USER: ${GG_DB_USERNAME}
+        KONG_PG_PASSWORD: ${GG_DB_PASSWORD}
+        KONG_PG_DATABASE: ${GG_DB_NAME}
     links:
       - kong-database
     depends_on:
@@ -102,19 +104,20 @@ services:
       - kong-net
     restart: on-failure
     environment:
-      KONG_PG_HOST: ${DB_HOST}
-      KONG_DATABASE: ${DB_ADAPTER}
-      KONG_PG_USER: ${GG_DB_USERNAME} 
-      KONG_PG_PASSWORD: ${GG_DB_PASSWORD}
-      KONG_PROXY_ACCESS_LOG: /dev/stdout
-      KONG_ADMIN_ACCESS_LOG: /dev/stdout
-      KONG_PROXY_ERROR_LOG: /dev/stderr
-      KONG_ADMIN_ERROR_LOG: /dev/stderr
-      KONG_PROXY_LISTEN: 0.0.0.0:8000
-      KONG_ADMIN_LISTEN: 0.0.0.0:8001,0.0.0.0:8444 ssl
+        KONG_DATABASE: ${DB_ADAPTER}
+        KONG_PG_HOST: ${DB_HOST}
+        KONG_PG_DATABASE: ${GG_DB_NAME}
+        KONG_PG_USER: ${GG_DB_USERNAME} 
+        KONG_PG_PASSWORD: ${GG_DB_PASSWORD}
+        KONG_PROXY_ACCESS_LOG: /dev/stdout
+        KONG_ADMIN_ACCESS_LOG: /dev/stdout
+        KONG_PROXY_ERROR_LOG: /dev/stderr
+        KONG_ADMIN_ERROR_LOG: /dev/stderr
+        KONG_PROXY_LISTEN: 0.0.0.0:8000
+        KONG_ADMIN_LISTEN: 0.0.0.0:8001,0.0.0.0:8444 ssl
     depends_on:
-      - kong-database
-      - kong-migration
+        - kong-migration
+        # - kong-database
     links:
       - kong-database
     healthcheck:
@@ -141,13 +144,13 @@ services:
         DB_ADAPTER: ${DB_ADAPTER}
         POSTGRES_VERSION: ${POSTGRES_VERSION}
         DB_HOST: ${DB_HOST}
+        DB_DATABASE: ${GG_UI_DB_NAME}
         DB_USER: ${GG_UI_DB_USER}
         DB_PASSWORD: ${GG_UI_DB_PASSWORD} 
         DB_PORT: ${GG_UI_DB_PORT}
         SSL_KEY_PATH: ${GG_UI_SSL_KEY_PATH}
         SSL_CERT_PATH: ${GG_UI_SSL_CERT_PATH}
         CLIENT_SECRET: ${GG_UI_CLIENT_SECRET}
-        DB_DATABASE: ${GG_UI_DB_NAME}
         NODE_ENV: ${GG_UI_NODE_ENV}
         PORT: ${GG_UI_PORT}
         OXD_SERVER_URL: ${GG_UI_OXD_SERVER_URL} 
@@ -184,13 +187,13 @@ services:
         DB_ADAPTER: ${DB_ADAPTER}
         POSTGRES_VERSION: ${POSTGRES_VERSION}
         DB_HOST: ${DB_HOST}
+        DB_DATABASE: ${GG_UI_DB_NAME}
         DB_USER: ${GG_UI_DB_USER}
         DB_PASSWORD: ${GG_UI_DB_PASSWORD} 
         DB_PORT: ${GG_UI_DB_PORT}
         SSL_KEY_PATH: ${GG_UI_SSL_KEY_PATH}
         SSL_CERT_PATH: ${GG_UI_SSL_CERT_PATH}
         CLIENT_SECRET: ${GG_UI_CLIENT_SECRET}
-        DB_DATABASE: ${GG_UI_DB_NAME}
         NODE_ENV: ${GG_UI_NODE_ENV}
         PORT: ${GG_UI_PORT}
         OXD_SERVER_URL: ${GG_UI_OXD_SERVER_URL} 
@@ -210,6 +213,7 @@ services:
     ports:
       - "1337:1337"
 
+
 ```
 Follow these docs [here](https://gluu.org/docs/gg/4.1/tutorials/oidc-uma-tutorial/) to connect Gluu Gateway with OXD server and Gluu server.  
 
@@ -226,10 +230,9 @@ POSTGRES_VERSION=10.6
 
 # GG SETTINGS
 
-GG_DB_NAME=kong 
+GG_DB_NAME=kong
 GG_DB_USERNAME=kong
 GG_DB_PASSWORD=kongpassword
-GG_GLUU_GATEWAY_KONG_DECLARATIVE_CONFIG=./gg-kong.yml
 
 #GG-UI SETTINGS
 
@@ -254,6 +257,5 @@ GG_UI_GG_SERVER_HOST=https://demoexample.gluu.org
 GG_UI_REDIRECT_URL_HOST=https://localhost:1337
 GG_UI_EXPLICIT_HOST=0.0.0.0
 GG_UI_GG_SERVER_VERSION=4.1
-
 ```
 With all that in place, run `docker-compose up` to start Gluu Gateway Server
