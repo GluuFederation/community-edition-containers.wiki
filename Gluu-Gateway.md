@@ -141,6 +141,7 @@ services:
       - ./certificate.pem:/etc/certs/certificate.pem
       - ./key.pem:/etc/certs/key.pem
     environment: 
+        KONG_ADMIN_URL: ${GG_UI_KONG_ADMIN_URL}
         DB_ADAPTER: ${DB_ADAPTER}
         POSTGRES_VERSION: ${POSTGRES_VERSION}
         DB_HOST: ${DB_HOST}
@@ -184,6 +185,7 @@ services:
     networks:
         - kong-net
     environment: 
+        KONG_ADMIN_URL: ${GG_UI_KONG_ADMIN_URL}
         DB_ADAPTER: ${DB_ADAPTER}
         POSTGRES_VERSION: ${POSTGRES_VERSION}
         DB_HOST: ${DB_HOST}
@@ -236,6 +238,7 @@ GG_DB_PASSWORD=kongpassword
 
 #GG-UI SETTINGS
 
+GG_UI_KONG_ADMIN_URL=http://gg-kong:8001 # http://gluu.local.org:8001
 GG_UI_DB_USER=konga
 GG_UI_DB_NAME=konga
 GG_UI_DB_PASSWORD=kongapassword
