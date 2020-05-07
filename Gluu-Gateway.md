@@ -7,7 +7,6 @@ To create a self-signed certificate, `openssl req -newkey rsa:2048 -new -nodes -
  ├── README.md
  ├── certificate.pem
  ├── docker-compose.yaml
- ├── gg-kong.yml
  └── key.pem
  └── pg-init-scripts
      └── create-multiple-dbs.sh
@@ -89,7 +88,6 @@ services:
       KONG_PG_HOST: ${DB_HOST}
       KONG_PG_USER: ${GG_DB_USERNAME}
       KONG_PG_PASSWORD: ${GG_DB_PASSWORD}
-      GLUU_GATEWAY_KONG_DECLARATIVE_CONFIG: ${GG_GLUU_GATEWAY_KONG_DECLARATIVE_CONFIG}
     links:
       - kong-database
     depends_on:
@@ -108,7 +106,6 @@ services:
       KONG_DATABASE: ${DB_ADAPTER}
       KONG_PG_USER: ${GG_DB_USERNAME} 
       KONG_PG_PASSWORD: ${GG_DB_PASSWORD}
-      GLUU_GATEWAY_KONG_DECLARATIVE_CONFIG: ${GG_GLUU_GATEWAY_KONG_DECLARATIVE_CONFIG}
       KONG_PROXY_ACCESS_LOG: /dev/stdout
       KONG_ADMIN_ACCESS_LOG: /dev/stdout
       KONG_PROXY_ERROR_LOG: /dev/stderr
